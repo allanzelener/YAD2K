@@ -87,3 +87,35 @@ YAD2K stands on the shoulders of giants.
 - [yolo2-pytorch](https://github.com/longcw/yolo2-pytorch) - YOLO_v2 in PyTorch.
 
 --------------------------------------------------------------------------------
+
+
+## add bottle server
+Add a bottle server for receiving images
+ 
+```bash
+python3 ./bottle_test_yolo.py model_data/yolo.h5 --ip localhost:5566 -o .
+# adding line 
+python3 ./bottle_test_yolo.py model_data/yolo.h5 --ip localhost:5566 -o . --line_broadcast LineImageSender.json
+```
+ip is the host, port used to listen
+target is the path to save image and put sqlite file
+
+
+## add a naive webcam program used to post image to bottle server
+two implement for opencv, pygame (my raspberry pi fails with opencv)
+
+```bash
+# if nosave will used sent_image_bytes method [not stable in raspberrypi]
+python3 webcam_capture_opencv.py --ip localhost:5566 -o . --nosave  
+```
+
+```bash
+# using pygame to start webcam and save image [not stable in raspberrypi]
+python3 webcam_capture_pygame.py --ip localhost:5566 -o .
+```
+
+```bash
+# using fswebcam to start webcam and save img
+python3 webcam_capture_fswebcam.py --ip localhost:5566 -o .
+```
+
